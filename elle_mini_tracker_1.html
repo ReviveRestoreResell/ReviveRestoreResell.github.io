@@ -494,7 +494,10 @@
   const BONUS_KEY = 'elle_mini_bonuses_v4';
   const HOURS_GOAL = 200;
   // The $200 entry below is the existing cash deposit, not an additional $200.
-  const cashDeposits = [{ date: '2026-11-03', amount: 200, note: 'Cash deposit' }];
+  const cashDeposits = [
+    { date: '2026-11-03', amount: 200, note: 'Cash deposit' },
+    { date: '2026-12-03', amount: 200, note: 'Cash deposit — confirmed' }
+  ];
   // October cash bonus: $20 total, allocated $10 to each completed task.
   const cashBonuses = [
     { date: '2026-10', dateLabel: 'Oct 2026', work: 'October shipping', amount: 10 },
@@ -522,7 +525,8 @@
     { date: '2026-11-17', label: 'Work', hours: 1.25, entryId: 'work-2026-11-17-0h45' },
     { date: '2026-11-19', label: 'Work', hours: 3.25, entryId: 'work-2026-11-19-3h15' },
     { date: '2026-11-25', label: 'Work', hours: 4.5, entryId: 'work-2026-11-25-4h30' },
-    { date: '2026-12-01', label: 'Work credit', hours: 2, entryId: 'credit-2026-12-01-2h00' }
+    { date: '2026-12-01', label: 'Work credit', hours: 2, entryId: 'credit-2026-12-01-2h00' },
+    { date: '2026-12-03', label: 'Work', hours: 1.5, entryId: 'work-2026-12-03-1h30' }
   ];
   // Original dated work history underlying the 31-hour legacy subtotal.
   const legacyLog = [
@@ -617,7 +621,8 @@
     { date: '2026-11-17', label: 'Work', hours: 1.25, entryId: 'work-2026-11-17-0h45' },
     { date: '2026-11-19', label: 'Work', hours: 3.25, entryId: 'work-2026-11-19-3h15' },
     { date: '2026-11-25', label: 'Work', hours: 4.5, entryId: 'work-2026-11-25-4h30' },
-    { date: '2026-12-01', label: 'Work credit', hours: 2, entryId: 'credit-2026-12-01-2h00' }
+    { date: '2026-12-01', label: 'Work credit', hours: 2, entryId: 'credit-2026-12-01-2h00' },
+    { date: '2026-12-03', label: 'Work', hours: 1.5, entryId: 'work-2026-12-03-1h30' }
       ]) {
         const prior=log.find(x=>x.entryId===e.entryId || (x.date===e.date && !x.aggregate));
         if(prior) Object.assign(prior,e);
