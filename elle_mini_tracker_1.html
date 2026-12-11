@@ -526,7 +526,10 @@
     { date: '2026-11-19', label: 'Work', hours: 3.25, entryId: 'work-2026-11-19-3h15' },
     { date: '2026-11-25', label: 'Work', hours: 4.5, entryId: 'work-2026-11-25-4h30' },
     { date: '2026-12-01', label: 'Work credit', hours: 2, entryId: 'credit-2026-12-01-2h00' },
-    { date: '2026-12-03', label: 'Work', hours: 1.5, entryId: 'work-2026-12-03-1h30' }
+    { date: '2026-12-03', label: 'Work', hours: 1.5, entryId: 'work-2026-12-03-1h30' },
+    { date: '2026-12-08', label: 'Work', hours: 2.5, entryId: 'work-2026-12-08-2h30' },
+    { date: '2026-12-09', label: 'Work', hours: 3, entryId: 'work-2026-12-09-3h00' },
+    { date: '2026-12-10', label: 'Work', hours: 3, entryId: 'work-2026-12-10-3h00' }
   ];
   // Original dated work history underlying the 31-hour legacy subtotal.
   const legacyLog = [
@@ -622,7 +625,10 @@
     { date: '2026-11-19', label: 'Work', hours: 3.25, entryId: 'work-2026-11-19-3h15' },
     { date: '2026-11-25', label: 'Work', hours: 4.5, entryId: 'work-2026-11-25-4h30' },
     { date: '2026-12-01', label: 'Work credit', hours: 2, entryId: 'credit-2026-12-01-2h00' },
-    { date: '2026-12-03', label: 'Work', hours: 1.5, entryId: 'work-2026-12-03-1h30' }
+    { date: '2026-12-03', label: 'Work', hours: 1.5, entryId: 'work-2026-12-03-1h30' },
+    { date: '2026-12-08', label: 'Work', hours: 2.5, entryId: 'work-2026-12-08-2h30' },
+    { date: '2026-12-09', label: 'Work', hours: 3, entryId: 'work-2026-12-09-3h00' },
+    { date: '2026-12-10', label: 'Work', hours: 3, entryId: 'work-2026-12-10-3h00' }
       ]) {
         const prior=log.find(x=>x.entryId===e.entryId || (x.date===e.date && !x.aggregate));
         if(prior) Object.assign(prior,e);
