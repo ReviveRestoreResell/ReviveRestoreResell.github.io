@@ -619,7 +619,10 @@
           entryId: 'additional-work-2026-11-04-1h30' });
         saveLog();
       }
-      // Apply confirmed November work to existing browser histories without duplication.
+  // Source-of-truth reconciliation: preserve extra browser entries, but repair or install
+  // all owner-confirmed dated work sessions from this published tracker on every load.
+  // No duplicates: match stable entry ID or work date.
+      // Apply confirmed work to existing browser histories without duplication.
       for (const e of [
         { date: '2026-11-05', label: 'Work — 80+ items', hours: 4.5, entryId: 'work-2026-11-05-4h30' },
         { date: '2026-11-10', label: 'Work — 100+ items', hours: 5.5, entryId: 'work-2026-11-10-5h30' },
