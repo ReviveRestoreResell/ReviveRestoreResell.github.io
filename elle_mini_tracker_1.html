@@ -725,12 +725,13 @@
   }
 
 
-  // Projection: recent 14-day work pace plus $200 on each future first of the month.
+  // Projection: include work logged today in recent 14-day pace, plus future planned monthly payments.
   function estimateCompletion(currentBalance) {
     const today = new Intl.DateTimeFormat('en-CA', {timeZone:'America/Los_Angeles',
       year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
     const todayUTC = new Date(today + 'T00:00:00Z');
-    const asOfUTC = new Date(todayUTC.getTime() - 86400000); // last completed calendar day
+    // Count confirmed work already logged today. Do not defer today's hours to tomorrow.
+    const asOfUTC = todayUTC;
     const cutoff = asOfUTC.getTime() - 13 * 86400000;
     const recent = log.filter(e => !e.aggregate && !e.dateLabel && /^\d{4}-\d{2}-\d{2}$/.test(e.date || '') &&
       Date.parse(e.date + 'T00:00:00Z') >= cutoff && Date.parse(e.date + 'T00:00:00Z') <= asOfUTC.getTime());
@@ -743,7 +744,7 @@
     const dateLabel = d => d.toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'});
     const paceInfo = {weeklyHours, currentBalance, remaining};
     const summary = [
-      'As of ' + asOf + ' — based on the last 14 completed days.',
+      'Through ' + asOf + ' — confirmed work logged in the last 14 days.',
       'Current car balance: ' + money(currentBalance) + ' / ' + money(TOTAL_VALUE) + '. Remaining: ' + money(remaining) + '.',
       'Work pace: ' + hours14.toFixed(2) + ' hours in 14 days = ' + weeklyHours.toFixed(2) + ' hours/week.',
       'Weekly work earnings: ' + money(weeklyEarnings) + ' at $' + HOURLY_RATE + '/hour.'
